@@ -1,0 +1,53 @@
+name: SupplySphere Manufacturing CI/CD
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-and-schema-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm --workspace=apps/api run lint
+      - run: npm --workspace=apps/api run test
+      - run: npm --workspace=apps/api run build
+
+  python-planning-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r apps/python-service/requirements.txt
+      - run: pytest apps/python-service/tests -v
+
+  web-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm --workspace=apps/web run lint
+      - run: npm --workspace=apps/web run test
+      - run: npm --workspace=apps/web run build
+
+  docker-build-and-release-gate:
+    needs: [api-and-schema-checks, python-planning-tests, web-checks]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+      - run: docker compose build

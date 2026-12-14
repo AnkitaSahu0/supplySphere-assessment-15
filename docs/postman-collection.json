@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "SupplySphere Manufacturing API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection covering auth, procurement, receiving, inventory, BOM, work orders, quality, dispatch, and incident governance."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:4000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"procurement@supplysphere.io\",\n  \"password\": \"<ENTER_PASSWORD>\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Procurement - List Purchase Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/purchase-orders"
+      }
+    },
+    {
+      "name": "Inventory - List Items",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/inventory/items"
+      }
+    },
+    {
+      "name": "Planning - Run MRP Scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/integrations/planning/mrp-run",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"demandForecastMultiplier\": 1.2,\n  \"horizonDays\": 30\n}"
+        }
+      }
+    },
+    {
+      "name": "Quality - List Inspections",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/quality/inspections"
+      }
+    }
+  ]
+}

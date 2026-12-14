@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: SupplySphere Manufacturing & Supply Chain API
+  version: 1.0.0
+  description: REST API contracts for procurement, suppliers, goods receipts, inventory ledger, BOM, production work orders, quality inspections, dispatch, and incident governance.
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local API server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate user and issue JWT access + refresh tokens
+      security: []
+      responses:
+        '200': { description: Authenticated user profile and tokens }
+        '401': { description: Invalid credentials }
+  /auth/refresh:
+    post:
+      summary: Rotate refresh token and issue new access token
+      security: []
+      responses:
+        '200': { description: Rotated token pair }
+  /suppliers:
+    get:
+      summary: List suppliers scoped by user role
+      responses:
+        '200': { description: Supplier directory }
+    post:
+      summary: Create a new supplier record
+      responses:
+        '201': { description: Supplier created }
+  /purchase-orders:
+    get:
+      summary: List paginated purchase orders with line items
+      responses:
+        '200': { description: Purchase orders list }
+    post:
+      summary: Create purchase order in pending_approval state
+      responses:
+        '201': { description: Purchase order created }
+  /purchase-orders/{id}/approve:
+    post:
+      summary: Approve PO enforcing user approval_limit and plant scope
+      responses:
+        '200': { description: PO approved and sent to supplier }
+        '403': { description: Approval limit exceeded }
+  /goods-receipts:
+    post:
+      summary: Record idempotent goods receipt, create batches, and update stock ledger
+      responses:
+        '201': { description: Goods receipt recorded }
+  /inventory/items:
+    get:
+      summary: List items with aggregated on-hand, reserved, and available quantities
+      responses:
+        '200': { description: Item catalog with live stock }
+  /inventory/adjustments:
+    post:
+      summary: Execute auditable stock adjustment within role approval limit
+      responses:
+        '200': { description: Adjustment applied }
+  /bom:
+    get:
+      summary: List versioned bills of materials
+      responses:
+        '200': { description: BOM list }
+  /work-orders/{id}/reserve:
+    post:
+      summary: Atomically reserve BOM materials preventing over-allocation
+      responses:
+        '200': { description: Materials reserved }
+        '409': { description: Insufficient available stock }
+  /work-orders/{id}/consume-and-complete:
+    post:
+      summary: Consume reserved stock, record batch genealogy, and produce finished batch
+      responses:
+        '200': { description: Work order completed }
+  /quality/inspections:
+    post:
+      summary: Record QA inspection (passed, hold, failed) updating batch status
+      responses:
+        '201': { description: Inspection recorded }
+  /dispatch:
+    post:
+      summary: Stage dispatch enforcing QA passed gate on finished batch
+      responses:
+        '201': { description: Dispatch staged }
+        '409': { description: Blocked by quality hold }

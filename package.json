@@ -1,0 +1,19 @@
+{
+  "name": "supplysphere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SupplySphere - Procurement, Warehouse, Production Planning & Quality Management Platform",
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:api": "npm --workspace=apps/api run build",
+    "build:web": "npm --workspace=apps/web run build",
+    "test:api": "npm --workspace=apps/api run test",
+    "test:web": "npm --workspace=apps/web run test",
+    "lint": "npm --workspace=apps/api run lint && npm --workspace=apps/web run lint"
+  }
+}

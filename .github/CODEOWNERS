@@ -1,0 +1,7 @@
+# Domain Governance (Assessment 10)
+/apps/api/src/db/                   @supplysphere-data-owners
+/apps/api/src/routes/inventory.ts   @supplysphere-warehouse-owners
+/apps/api/src/routes/workOrders.ts  @supplysphere-production-owners
+/apps/api/src/routes/quality.ts     @supplysphere-quality-owners
+/apps/python-service/               @supplysphere-planning-owners
+/apps/web/                          @supplysphere-frontend-owners
