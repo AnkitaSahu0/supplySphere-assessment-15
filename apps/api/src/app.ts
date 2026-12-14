@@ -3,7 +3,6 @@ import cors from 'cors';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yaml';
@@ -23,8 +22,6 @@ import { suppliersRouter } from './routes/suppliers.js';
 import { warehousesRouter } from './routes/warehouses.js';
 import { workOrdersRouter } from './routes/workOrders.js';
 import { errorHandler } from './utils/errors.js';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 let initPromise: Promise<void> | null = null;
 function ensureInitialized(): Promise<void> {

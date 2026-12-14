@@ -1,6 +1,4 @@
 import bcrypt from 'bcryptjs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { v4 as uuidv4 } from 'uuid';
 import { db, withTransaction } from './client.js';
 import { runMigrations } from './migrate.js';
@@ -410,7 +408,7 @@ export async function seedDatabase(): Promise<void> {
   });
 }
 
-const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isDirectRun = typeof require !== 'undefined' && require.main === module;
 if (isDirectRun) {
   seedDatabase()
     .then(() => {
